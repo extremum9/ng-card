@@ -6,6 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "format": "prettier --write \"src/**/*.{ts,js,mjs,json,html,scss,md}\"",
+    "lint": "ng lint",
     "test": "ng test"
   },
   "private": true,
@@ -21,11 +23,19 @@
     "tslib": "2.9.1"
   },
   "devDependencies": {
+    "@angular-eslint/builder": "22.8.0",
     "@angular/build": "22.0.0",
     "@angular/cli": "22.0.0",
     "@angular/compiler-cli": "22.0.0",
+    "@eslint/js": "10.0.1",
+    "angular-eslint": "22.8.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-plugin-import-x": "4.18.1",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
     "vitest": "4.1.10"
   }
 }
