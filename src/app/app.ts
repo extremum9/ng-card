@@ -1,11 +1,134 @@
 import { Component, signal } from '@angular/core';
+import { MatCard, MatCardContent } from '@angular/material/card';
+import { MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  template: ` <h1>Hello, {{ title() }}</h1>`,
-  styles: []
+  template: `
+    <div class="container">
+      <mat-card>
+        <mat-card-content>
+          <form>
+            <mat-form-field appearance="outline">
+              <mat-label>Card number</mat-label>
+              <input
+                matInput
+                type="text"
+                name="number"
+                [(ngModel)]="form.number"
+                inputmode="numeric"
+                autocomplete="cc-number"
+                spellcheck="false"
+                placeholder="1234 1234 1234 1234"
+                required
+              />
+              <mat-icon fontSet="material-symbols-outlined" matSuffix>credit_card</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Cardholder name</mat-label>
+              <input
+                matInput
+                type="text"
+                name="name"
+                [(ngModel)]="form.name"
+                inputmode="numeric"
+                autocomplete="cc-name"
+                spellcheck="false"
+                placeholder="John Doe"
+                required
+              />
+            </mat-form-field>
+
+            <div class="row">
+              <mat-form-field appearance="outline">
+                <mat-label>Expiration date</mat-label>
+                <input
+                  matInput
+                  type="text"
+                  name="expirationDate"
+                  [(ngModel)]="form.expirationDate"
+                  inputmode="numeric"
+                  autocomplete="cc-exp"
+                  spellcheck="false"
+                  placeholder="MM / YY"
+                  required
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Security code</mat-label>
+                <input
+                  matInput
+                  type="text"
+                  name="securityCode"
+                  [(ngModel)]="form.securityCode"
+                  inputmode="numeric"
+                  autocomplete="cc-csc"
+                  spellcheck="false"
+                  placeholder="CVC"
+                  required
+                />
+              </mat-form-field>
+            </div>
+
+            <button matButton="filled" type="submit">Submit</button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  `,
+  styles: `
+    :host {
+      display: grid;
+      place-items: center;
+    }
+
+    form {
+      display: grid;
+      row-gap: 4px;
+    }
+
+    button[type='submit'] {
+      margin-block-start: 8px;
+    }
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      padding-inline: 16px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  `,
+  imports: [
+    MatCard,
+    MatCardContent,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    FormsModule,
+    MatButton,
+    MatIcon,
+    MatSuffix
+  ]
 })
 export class App {
-  protected readonly title = signal('ng-card');
+  protected readonly form = {
+    number: signal(''),
+    name: signal(''),
+    expirationDate: signal(''),
+    securityCode: signal('')
+  };
 }
