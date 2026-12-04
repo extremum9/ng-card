@@ -5,6 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
+import { NumberFormatterDirective } from './number-formatter-directive/number-formatter-directive';
+
 @Component({
   selector: 'app-root',
   template: `
@@ -16,6 +18,7 @@ import { MatIcon } from '@angular/material/icon';
               <mat-label>Card number</mat-label>
               <input
                 matInput
+                appNumberFormatter
                 type="text"
                 name="number"
                 [(ngModel)]="form.number"
@@ -121,7 +124,8 @@ import { MatIcon } from '@angular/material/icon';
     FormsModule,
     MatButton,
     MatIcon,
-    MatSuffix
+    MatSuffix,
+    NumberFormatterDirective
   ]
 })
 export class App {
