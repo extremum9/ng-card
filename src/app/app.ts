@@ -7,6 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 
 import { NumberDirective } from './number-directive/number-directive';
 import { ExpirationDateDirective } from './expiration-date-directive/expiration-date-directive';
+import { SecurityCodeDirective } from './security-code-directive/security-code-directive';
 
 @Component({
   selector: 'app-root',
@@ -28,6 +29,7 @@ import { ExpirationDateDirective } from './expiration-date-directive/expiration-
                 spellcheck="false"
                 placeholder="1234 1234 1234 1234"
                 required
+                #number="ngModel"
               />
               <mat-icon fontSet="material-symbols-outlined" matSuffix>credit_card</mat-icon>
             </mat-form-field>
@@ -68,6 +70,8 @@ import { ExpirationDateDirective } from './expiration-date-directive/expiration-
                 <mat-label>Security code</mat-label>
                 <input
                   matInput
+                  appSecurityCode
+                  [number]="number.control.value"
                   type="text"
                   name="securityCode"
                   [(ngModel)]="form.securityCode"
@@ -128,7 +132,8 @@ import { ExpirationDateDirective } from './expiration-date-directive/expiration-
     MatIcon,
     MatSuffix,
     NumberDirective,
-    ExpirationDateDirective
+    ExpirationDateDirective,
+    SecurityCodeDirective
   ]
 })
 export class App {
