@@ -1,4 +1,5 @@
-import { Directive } from '@angular/core';
+import { Directive, ElementRef, inject } from '@angular/core';
+import { NgControl } from '@angular/forms';
 
 import { countDigitsBeforeCaret, getCaretIndex, getDigitsOnly } from '../utilities';
 
@@ -10,15 +11,17 @@ const formatExpirationDate = (value: string): string =>
 @Directive({
   selector: '[appExpirationDate]',
   host: {
-    '(input)': 'onInput($event)'
+    '(input)': 'onInput()'
   }
 })
 export class ExpirationDateDirective {
+  private readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
+  private readonly ngControl = inject(NgControl, { optional: true, self: true });
   private lastValue = '';
 
-  protected onInput(event: InputEvent): void {
-    const target = event.currentTarget as HTMLInputElement;
-    let { value, selectionStart: caretIndex } = target;
+  protected onInput(): void {
+    const element = this.elementRef.nativeElement;
+    let { value, selectionStart: caretIndex } = element;
     if (caretIndex === null) {
       return;
     }
@@ -44,9 +47,10 @@ export class ExpirationDateDirective {
       caretIndex += 3;
     }
 
-    target.value = formattedValue;
-    target.setSelectionRange(caretIndex, caretIndex);
+    element.value = formattedValue;
+    element.setSelectionRange(caretIndex, caretIndex);
 
+    this.ngControl?.control?.setValue(formattedValue);
     this.lastValue = formattedValue;
   }
 }
