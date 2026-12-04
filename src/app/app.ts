@@ -5,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
-import { NumberFormatterDirective } from './number-formatter-directive/number-formatter-directive';
+import { NumberDirective } from './number-directive/number-directive';
+import { ExpirationDateDirective } from './expiration-date-directive/expiration-date-directive';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +19,7 @@ import { NumberFormatterDirective } from './number-formatter-directive/number-fo
               <mat-label>Card number</mat-label>
               <input
                 matInput
-                appNumberFormatter
+                appNumber
                 type="text"
                 name="number"
                 [(ngModel)]="form.number"
@@ -51,6 +52,7 @@ import { NumberFormatterDirective } from './number-formatter-directive/number-fo
                 <mat-label>Expiration date</mat-label>
                 <input
                   matInput
+                  appExpirationDate
                   type="text"
                   name="expirationDate"
                   [(ngModel)]="form.expirationDate"
@@ -125,7 +127,8 @@ import { NumberFormatterDirective } from './number-formatter-directive/number-fo
     MatButton,
     MatIcon,
     MatSuffix,
-    NumberFormatterDirective
+    NumberDirective,
+    ExpirationDateDirective
   ]
 })
 export class App {

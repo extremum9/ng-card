@@ -45,19 +45,3 @@ export const getCaretIndex = (value: string, digitsBeforeCaret: number): number 
 
   return value.length;
 };
-
-export const formatNumber = (value: string): string => {
-  const sanitized = getDigitsOnly(value);
-  switch (getCardNetwork(sanitized)) {
-    case 'amex':
-      return sanitized
-        .replace(/^(\d{4})/, '$1 ')
-        .replace(/^(\d{4}\s\d{6})/, '$1 ')
-        .slice(0, 17);
-    case 'visa':
-    case 'mastercard':
-    case 'discover':
-    default:
-      return sanitized.replace(/(\d{4})/g, '$1 ').slice(0, 19);
-  }
-};
