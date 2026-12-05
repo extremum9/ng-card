@@ -42,7 +42,7 @@ export class CardNumberValidatorDirective {
     }
 
     if (!numberComplete(value)) {
-      return { numberIncomplete: true };
+      return { incomplete: true };
     }
 
     if (!luhnValid(value)) {

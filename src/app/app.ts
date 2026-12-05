@@ -9,6 +9,7 @@ import { ExpirationDateFormatDirective } from './expiration-date-format-directiv
 import { SecurityCodeFormatDirective } from './security-code-format-directive/security-code-format-directive';
 import { CardNumberValidatorDirective } from './card-number-validator-directive/card-number-validator-directive';
 import { CardNumberFormatDirective } from './card-number-format-directive/card-number-format-directive';
+import { ExpirationDateValidatorDirective } from './expiration-date-validator-directive/expiration-date-validator-directive';
 
 @Component({
   selector: 'app-root',
@@ -38,7 +39,7 @@ import { CardNumberFormatDirective } from './card-number-format-directive/card-n
                 <mat-error>Card number is <strong>required</strong></mat-error>
               } @else if (number.hasError('unacceptedCard')) {
                 <mat-error>This card is <strong>not accepted</strong></mat-error>
-              } @else if (number.hasError('numberIncomplete')) {
+              } @else if (number.hasError('incomplete')) {
                 <mat-error>Card number is <strong>incomplete</strong></mat-error>
               } @else if (number.hasError('invalid')) {
                 <mat-error>Card number is <strong>invalid</strong></mat-error>
@@ -78,7 +79,20 @@ import { CardNumberFormatDirective } from './card-number-format-directive/card-n
                   spellcheck="false"
                   placeholder="MM / YY"
                   required
+                  appExpirationDate
+                  #expirationDate="ngModel"
                 />
+                @if (expirationDate.hasError('required')) {
+                  <mat-error>Expiration date is <strong>required</strong></mat-error>
+                } @else if (expirationDate.hasError('incomplete')) {
+                  <mat-error>Expiration date is <strong>incomplete</strong></mat-error>
+                } @else if (expirationDate.hasError('invalidMonth')) {
+                  <mat-error>Month is <strong>invalid</strong></mat-error>
+                } @else if (expirationDate.hasError('invalidYear')) {
+                  <mat-error>Year is <strong>invalid</strong></mat-error>
+                } @else if (expirationDate.hasError('expired')) {
+                  <mat-error>Card has <strong>expired</strong></mat-error>
+                }
               </mat-form-field>
 
               <mat-form-field appearance="outline">
@@ -112,7 +126,7 @@ import { CardNumberFormatDirective } from './card-number-format-directive/card-n
 
     form {
       display: grid;
-      row-gap: 6px;
+      row-gap: 8px;
     }
 
     button[type='submit'] {
@@ -149,7 +163,8 @@ import { CardNumberFormatDirective } from './card-number-format-directive/card-n
     SecurityCodeFormatDirective,
     MatError,
     CardNumberValidatorDirective,
-    CardNumberFormatDirective
+    CardNumberFormatDirective,
+    ExpirationDateValidatorDirective
   ]
 })
 export class App {
