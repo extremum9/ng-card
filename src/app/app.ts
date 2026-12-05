@@ -57,7 +57,11 @@ import { CardNumberFormatDirective } from './card-number-format-directive/card-n
                 spellcheck="false"
                 placeholder="John Doe"
                 required
+                #name="ngModel"
               />
+              @if (name.hasError('required')) {
+                <mat-error>Name is <strong>required</strong></mat-error>
+              }
             </mat-form-field>
 
             <div class="row">
