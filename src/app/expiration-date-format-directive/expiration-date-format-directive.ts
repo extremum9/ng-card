@@ -9,12 +9,12 @@ const formatExpirationDate = (value: string): string =>
     .slice(0, 7);
 
 @Directive({
-  selector: '[appExpirationDate]',
+  selector: '[appExpirationDateFormat]',
   host: {
     '(input)': 'onInput()'
   }
 })
-export class ExpirationDateDirective {
+export class ExpirationDateFormatDirective {
   private readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
   private readonly ngControl = inject(NgControl, { optional: true, self: true });
   private lastValue = '';

@@ -20,12 +20,12 @@ const formatNumber = (value: string): string => {
 };
 
 @Directive({
-  selector: '[appNumber]',
+  selector: '[appCardNumberFormat]',
   host: {
     '(input)': 'onInput()'
   }
 })
-export class NumberDirective {
+export class CardNumberFormatDirective {
   private readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
   private readonly ngControl = inject(NgControl, { optional: true, self: true });
   private lastValue = '';

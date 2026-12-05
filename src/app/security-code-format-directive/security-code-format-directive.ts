@@ -10,16 +10,16 @@ const formatSecurityCode = (value: string, number: string): string => {
 };
 
 @Directive({
-  selector: '[appSecurityCode]',
+  selector: '[appSecurityCodeFormat]',
   host: {
     '(input)': 'onInput()'
   }
 })
-export class SecurityCodeDirective {
+export class SecurityCodeFormatDirective {
   private readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
   private readonly ngControl = inject(NgControl, { optional: true, self: true });
 
-  public readonly number = input.required<string>({ alias: 'appSecurityCode' });
+  public readonly number = input.required<string>({ alias: 'appSecurityCodeFormat' });
 
   protected onInput(): void {
     const element = this.elementRef.nativeElement;
