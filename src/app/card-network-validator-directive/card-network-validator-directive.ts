@@ -11,6 +11,6 @@ export class CardNetworkValidatorDirective implements Validator {
   public validate(control: AbstractControl<string>): ValidationErrors | null {
     const value = control.value;
 
-    return value && getCardNetwork(value) === 'unknown' ? { cardNetwork: true } : null;
+    return value && getCardNetwork(value) === 'unknown' ? { unacceptedCard: true } : null;
   }
 }

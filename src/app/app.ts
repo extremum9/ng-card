@@ -9,6 +9,7 @@ import { NumberDirective } from './number-directive/number-directive';
 import { ExpirationDateDirective } from './expiration-date-directive/expiration-date-directive';
 import { SecurityCodeDirective } from './security-code-directive/security-code-directive';
 import { CardNetworkValidatorDirective } from './card-network-validator-directive/card-network-validator-directive';
+import { NumberCompleteValidatorDirective } from './number-complete-validator-directive/number-complete-validator-directive';
 
 @Component({
   selector: 'app-root',
@@ -31,13 +32,16 @@ import { CardNetworkValidatorDirective } from './card-network-validator-directiv
                 placeholder="1234 1234 1234 1234"
                 required
                 appCardNetwork
+                appNumberComplete
                 #number="ngModel"
               />
               <mat-icon fontSet="material-symbols-outlined" matSuffix>credit_card</mat-icon>
               @if (number.hasError('required')) {
                 <mat-error>Card number is <strong>required</strong></mat-error>
-              } @else if (number.hasError('cardNetwork')) {
+              } @else if (number.hasError('unacceptedCard')) {
                 <mat-error>This card is <strong>not accepted</strong></mat-error>
+              } @else if (number.hasError('numberIncomplete')) {
+                <mat-error>Card number is <strong>incomplete</strong></mat-error>
               }
             </mat-form-field>
 
@@ -141,7 +145,8 @@ import { CardNetworkValidatorDirective } from './card-network-validator-directiv
     ExpirationDateDirective,
     SecurityCodeDirective,
     CardNetworkValidatorDirective,
-    MatError
+    MatError,
+    NumberCompleteValidatorDirective
   ]
 })
 export class App {
