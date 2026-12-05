@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
+import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -8,6 +8,7 @@ import { MatIcon } from '@angular/material/icon';
 import { NumberDirective } from './number-directive/number-directive';
 import { ExpirationDateDirective } from './expiration-date-directive/expiration-date-directive';
 import { SecurityCodeDirective } from './security-code-directive/security-code-directive';
+import { CardNetworkValidatorDirective } from './card-network-validator-directive/card-network-validator-directive';
 
 @Component({
   selector: 'app-root',
@@ -29,9 +30,15 @@ import { SecurityCodeDirective } from './security-code-directive/security-code-d
                 spellcheck="false"
                 placeholder="1234 1234 1234 1234"
                 required
+                appCardNetwork
                 #number="ngModel"
               />
               <mat-icon fontSet="material-symbols-outlined" matSuffix>credit_card</mat-icon>
+              @if (number.hasError('required')) {
+                <mat-error>Card number is <strong>required</strong></mat-error>
+              } @else if (number.hasError('cardNetwork')) {
+                <mat-error>This card is <strong>not accepted</strong></mat-error>
+              }
             </mat-form-field>
 
             <mat-form-field appearance="outline">
@@ -70,8 +77,7 @@ import { SecurityCodeDirective } from './security-code-directive/security-code-d
                 <mat-label>Security code</mat-label>
                 <input
                   matInput
-                  appSecurityCode
-                  [number]="number.control.value"
+                  [appSecurityCode]="number.control.value"
                   type="text"
                   name="securityCode"
                   [(ngModel)]="form.securityCode"
@@ -98,7 +104,7 @@ import { SecurityCodeDirective } from './security-code-directive/security-code-d
 
     form {
       display: grid;
-      row-gap: 4px;
+      row-gap: 6px;
     }
 
     button[type='submit'] {
@@ -133,7 +139,9 @@ import { SecurityCodeDirective } from './security-code-directive/security-code-d
     MatSuffix,
     NumberDirective,
     ExpirationDateDirective,
-    SecurityCodeDirective
+    SecurityCodeDirective,
+    CardNetworkValidatorDirective,
+    MatError
   ]
 })
 export class App {

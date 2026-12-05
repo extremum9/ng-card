@@ -19,7 +19,7 @@ export class SecurityCodeDirective {
   private readonly elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
   private readonly ngControl = inject(NgControl, { optional: true, self: true });
 
-  public readonly number = input.required<string>();
+  public readonly number = input.required<string>({ alias: 'appSecurityCode' });
 
   protected onInput(): void {
     const element = this.elementRef.nativeElement;
