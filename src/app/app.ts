@@ -10,6 +10,7 @@ import { SecurityCodeFormatDirective } from './security-code-format-directive/se
 import { CardNumberValidatorDirective } from './card-number-validator-directive/card-number-validator-directive';
 import { CardNumberFormatDirective } from './card-number-format-directive/card-number-format-directive';
 import { ExpirationDateValidatorDirective } from './expiration-date-validator-directive/expiration-date-validator-directive';
+import { SecurityCodeValidatorDirective } from './security-code-validator-directive/security-code-validator-directive';
 
 @Component({
   selector: 'app-root',
@@ -108,7 +109,19 @@ import { ExpirationDateValidatorDirective } from './expiration-date-validator-di
                   spellcheck="false"
                   placeholder="CVC"
                   required
+                  [appSecurityCode]="number.control.value"
+                  #securityCode="ngModel"
                 />
+                @if (securityCode.hasError('required')) {
+                  <mat-error>Security code is <strong>required</strong></mat-error>
+                } @else if (securityCode.hasError('incomplete')) {
+                  <mat-error
+                    >Security code must be
+                    <strong
+                      >{{ securityCode.getError('incomplete').requiredLength }} digits</strong
+                    ></mat-error
+                  >
+                }
               </mat-form-field>
             </div>
 
@@ -164,7 +177,8 @@ import { ExpirationDateValidatorDirective } from './expiration-date-validator-di
     MatError,
     CardNumberValidatorDirective,
     CardNumberFormatDirective,
-    ExpirationDateValidatorDirective
+    ExpirationDateValidatorDirective,
+    SecurityCodeValidatorDirective
   ]
 })
 export class App {
