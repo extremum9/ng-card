@@ -54,7 +54,6 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                 type="text"
                 name="name"
                 [(ngModel)]="form.name"
-                inputmode="numeric"
                 autocomplete="cc-name"
                 spellcheck="false"
                 placeholder="John Doe"
@@ -71,7 +70,6 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                 <mat-label>Expiration date</mat-label>
                 <input
                   matInput
-                  appExpirationDateFormat
                   type="text"
                   name="expirationDate"
                   [(ngModel)]="form.expirationDate"
@@ -79,6 +77,7 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                   autocomplete="cc-exp"
                   spellcheck="false"
                   placeholder="MM / YY"
+                  appExpirationDateFormat
                   required
                   appExpirationDate
                   #expirationDate="ngModel"
@@ -100,7 +99,6 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                 <mat-label>Security code</mat-label>
                 <input
                   matInput
-                  [appSecurityCodeFormat]="number.control.value"
                   type="text"
                   name="securityCode"
                   [(ngModel)]="form.securityCode"
@@ -108,8 +106,9 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                   autocomplete="cc-csc"
                   spellcheck="false"
                   placeholder="CVC"
+                  [appSecurityCodeFormat]="form.number()"
                   required
-                  [appSecurityCode]="number.control.value"
+                  [appSecurityCode]="form.number()"
                   #securityCode="ngModel"
                 />
                 @if (securityCode.hasError('required')) {

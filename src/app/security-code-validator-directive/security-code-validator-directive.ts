@@ -1,5 +1,5 @@
-import { Directive, input } from '@angular/core';
-import { AbstractControl, NG_VALIDATORS, ValidationErrors } from '@angular/forms';
+import { Directive, input, OnChanges } from '@angular/core';
+import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
 
 import { getCardNetwork, getDigitsOnly } from '../utilities';
 
@@ -7,8 +7,14 @@ import { getCardNetwork, getDigitsOnly } from '../utilities';
   selector: '[appSecurityCode]',
   providers: [{ provide: NG_VALIDATORS, useExisting: SecurityCodeValidatorDirective, multi: true }]
 })
-export class SecurityCodeValidatorDirective {
+export class SecurityCodeValidatorDirective implements Validator, OnChanges {
   public readonly number = input.required<string>({ alias: 'appSecurityCode' });
+
+  private onChange?: () => void;
+
+  public ngOnChanges(): void {
+    this.onChange?.();
+  }
 
   public validate(control: AbstractControl<string>): ValidationErrors | null {
     const value = control.value;
@@ -23,5 +29,9 @@ export class SecurityCodeValidatorDirective {
     }
 
     return null;
+  }
+
+  public registerOnValidatorChange(fn: () => void): void {
+    this.onChange = fn;
   }
 }

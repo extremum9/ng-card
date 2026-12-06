@@ -1,5 +1,5 @@
 import { Directive } from '@angular/core';
-import { AbstractControl, NG_VALIDATORS, ValidationErrors } from '@angular/forms';
+import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
 
 import { getDigitsOnly } from '../utilities';
 
@@ -13,7 +13,7 @@ const expirationDateComplete = (value: string): boolean => getDigitsOnly(value).
     { provide: NG_VALIDATORS, useExisting: ExpirationDateValidatorDirective, multi: true }
   ]
 })
-export class ExpirationDateValidatorDirective {
+export class ExpirationDateValidatorDirective implements Validator {
   public validate(control: AbstractControl<string>): ValidationErrors | null {
     const value = control.value;
     if (!value) {

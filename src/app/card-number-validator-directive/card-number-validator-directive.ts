@@ -1,5 +1,5 @@
 import { Directive } from '@angular/core';
-import { AbstractControl, NG_VALIDATORS, ValidationErrors } from '@angular/forms';
+import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
 
 import { getCardNetwork, getDigitsOnly } from '../utilities';
 
@@ -30,7 +30,7 @@ const luhnValid = (value: string): boolean => {
   selector: '[appCardNumber]',
   providers: [{ provide: NG_VALIDATORS, useExisting: CardNumberValidatorDirective, multi: true }]
 })
-export class CardNumberValidatorDirective {
+export class CardNumberValidatorDirective implements Validator {
   public validate(control: AbstractControl<string>): ValidationErrors | null {
     const value = control.value;
     if (!value) {
