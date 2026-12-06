@@ -11,6 +11,7 @@ import { CardNumberValidatorDirective } from './card-number-validator-directive/
 import { CardNumberFormatDirective } from './card-number-format-directive/card-number-format-directive';
 import { ExpirationDateValidatorDirective } from './expiration-date-validator-directive/expiration-date-validator-directive';
 import { SecurityCodeValidatorDirective } from './security-code-validator-directive/security-code-validator-directive';
+import { AutoTabDirective } from './auto-tab-directive/auto-tab-directive';
 
 @Component({
   selector: 'app-root',
@@ -30,6 +31,7 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                 autocomplete="cc-number"
                 spellcheck="false"
                 placeholder="1234 1234 1234 1234"
+                [appAutoTab]="nameInputElement"
                 appCardNumberFormat
                 required
                 appCardNumber
@@ -59,6 +61,7 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                 placeholder="John Doe"
                 required
                 #name="ngModel"
+                #nameInputElement
               />
               @if (name.hasError('required')) {
                 <mat-error>Name is <strong>required</strong></mat-error>
@@ -78,6 +81,7 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                   spellcheck="false"
                   placeholder="MM / YY"
                   appExpirationDateFormat
+                  [appAutoTab]="securityCodeInputElement"
                   required
                   appExpirationDate
                   #expirationDate="ngModel"
@@ -110,6 +114,7 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
                   required
                   [appSecurityCode]="form.number()"
                   #securityCode="ngModel"
+                  #securityCodeInputElement
                 />
                 @if (securityCode.hasError('required')) {
                   <mat-error>Security code is <strong>required</strong></mat-error>
@@ -177,7 +182,8 @@ import { SecurityCodeValidatorDirective } from './security-code-validator-direct
     CardNumberValidatorDirective,
     CardNumberFormatDirective,
     ExpirationDateValidatorDirective,
-    SecurityCodeValidatorDirective
+    SecurityCodeValidatorDirective,
+    AutoTabDirective
   ]
 })
 export class App {
