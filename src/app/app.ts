@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
+import { MatIcon, MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
 
 import { ExpirationDateFormatDirective } from './expiration-date-format-directive/expiration-date-format-directive';
 import { SecurityCodeFormatDirective } from './security-code-format-directive/security-code-format-directive';
@@ -12,6 +13,15 @@ import { CardNumberFormatDirective } from './card-number-format-directive/card-n
 import { ExpirationDateValidatorDirective } from './expiration-date-validator-directive/expiration-date-validator-directive';
 import { SecurityCodeValidatorDirective } from './security-code-validator-directive/security-code-validator-directive';
 import { AutoTabDirective } from './auto-tab-directive/auto-tab-directive';
+import { getCardNetwork } from './utilities';
+
+const ICONS = [
+  { name: 'visa', url: 'visa.svg' },
+  { name: 'mastercard', url: 'mastercard.svg' },
+  { name: 'discover', url: 'discover.svg' },
+  { name: 'amex', url: 'amex.svg' },
+  { name: 'credit-card', url: 'credit-card.svg' }
+] as const;
 
 @Component({
   selector: 'app-root',
@@ -37,7 +47,7 @@ import { AutoTabDirective } from './auto-tab-directive/auto-tab-directive';
                 appCardNumber
                 #number="ngModel"
               />
-              <mat-icon fontSet="material-symbols-outlined" matSuffix>credit_card</mat-icon>
+              <mat-icon class="card-icon" [svgIcon]="cardNetworkIcon()" matSuffix />
               @if (number.hasError('required')) {
                 <mat-error>Card number is <strong>required</strong></mat-error>
               } @else if (number.hasError('unacceptedCard')) {
@@ -165,6 +175,12 @@ import { AutoTabDirective } from './auto-tab-directive/auto-tab-directive';
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
+
+    .card-icon,
+    .card-icon svg {
+      width: 42px;
+      height: 28px;
+    }
   `,
   imports: [
     MatCard,
@@ -193,4 +209,18 @@ export class App {
     expirationDate: signal(''),
     securityCode: signal('')
   };
+
+  protected readonly cardNetworkIcon = computed(() => {
+    const network = getCardNetwork(this.form.number());
+
+    return network === 'unknown' ? 'credit-card' : network;
+  });
+
+  constructor() {
+    const iconRegistry = inject(MatIconRegistry);
+    const sanitizer = inject(DomSanitizer);
+    for (const icon of ICONS) {
+      iconRegistry.addSvgIcon(icon.name, sanitizer.bypassSecurityTrustResourceUrl(icon.url));
+    }
+  }
 }
