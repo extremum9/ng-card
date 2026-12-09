@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatError, MatFormField, MatInput, MatLabel, MatSuffix } from '@angular/material/input';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -29,7 +29,7 @@ const ICONS = [
     <div class="container">
       <mat-card>
         <mat-card-content>
-          <form>
+          <form (ngSubmit)="submit(ngForm)" #ngForm="ngForm">
             <mat-form-field appearance="outline">
               <mat-label>Card number</mat-label>
               <input
@@ -203,11 +203,18 @@ const ICONS = [
   ]
 })
 export class App {
+  private readonly initialFormState = {
+    number: '',
+    name: '',
+    expirationDate: '',
+    securityCode: ''
+  };
+
   protected readonly form = {
-    number: signal(''),
-    name: signal(''),
-    expirationDate: signal(''),
-    securityCode: signal('')
+    number: signal(this.initialFormState.number),
+    name: signal(this.initialFormState.name),
+    expirationDate: signal(this.initialFormState.expirationDate),
+    securityCode: signal(this.initialFormState.securityCode)
   };
 
   protected readonly cardNetworkIcon = computed(() => {
@@ -222,5 +229,13 @@ export class App {
     for (const icon of ICONS) {
       iconRegistry.addSvgIcon(icon.name, sanitizer.bypassSecurityTrustResourceUrl(icon.url));
     }
+  }
+
+  protected submit(ngForm: NgForm): void {
+    if (ngForm.invalid) {
+      return;
+    }
+    ngForm.resetForm(this.initialFormState);
+    alert('Success');
   }
 }
