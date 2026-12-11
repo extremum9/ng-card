@@ -14,6 +14,8 @@ import { ExpirationDateValidatorDirective } from './expiration-date-validator-di
 import { SecurityCodeValidatorDirective } from './security-code-validator-directive/security-code-validator-directive';
 import { AutoTabDirective } from './auto-tab-directive/auto-tab-directive';
 import { getCardNetwork } from './utilities';
+import { ValidationErrors } from './validation-errors/validation-errors';
+import { ValidationErrorDirective } from './validation-errors/validation-error-directive/validation-error-directive';
 
 const ICONS = [
   { name: 'visa', url: 'visa.svg' },
@@ -48,15 +50,20 @@ const ICONS = [
                 #number="ngModel"
               />
               <mat-icon class="card-icon" [svgIcon]="cardNetworkIcon()" matSuffix />
-              @if (number.hasError('required')) {
-                <mat-error>Card number is <strong>required</strong></mat-error>
-              } @else if (number.hasError('unacceptedCard')) {
-                <mat-error>This card is <strong>not accepted</strong></mat-error>
-              } @else if (number.hasError('incomplete')) {
-                <mat-error>Card number is <strong>incomplete</strong></mat-error>
-              } @else if (number.hasError('invalid')) {
-                <mat-error>Card number is <strong>invalid</strong></mat-error>
-              }
+              <app-validation-errors matError [control]="number.control">
+                <ng-template appValidationError="required">
+                  Card number is <strong>required</strong>
+                </ng-template>
+                <ng-template appValidationError="unacceptedCard"
+                  >This card is <strong>not accepted</strong></ng-template
+                >
+                <ng-template appValidationError="incomplete"
+                  >Card number is <strong>incomplete</strong></ng-template
+                >
+                <ng-template appValidationError="invalid"
+                  >Card number is <strong>invalid</strong></ng-template
+                >
+              </app-validation-errors>
             </mat-form-field>
 
             <mat-form-field appearance="outline">
@@ -73,9 +80,11 @@ const ICONS = [
                 #name="ngModel"
                 #nameInputElement
               />
-              @if (name.hasError('required')) {
-                <mat-error>Name is <strong>required</strong></mat-error>
-              }
+              <app-validation-errors matError [control]="name.control">
+                <ng-template appValidationError="required">
+                  Name is <strong>required</strong>
+                </ng-template>
+              </app-validation-errors>
             </mat-form-field>
 
             <div class="row">
@@ -96,17 +105,23 @@ const ICONS = [
                   appExpirationDate
                   #expirationDate="ngModel"
                 />
-                @if (expirationDate.hasError('required')) {
-                  <mat-error>Expiration date is <strong>required</strong></mat-error>
-                } @else if (expirationDate.hasError('incomplete')) {
-                  <mat-error>Expiration date is <strong>incomplete</strong></mat-error>
-                } @else if (expirationDate.hasError('invalidMonth')) {
-                  <mat-error>Month is <strong>invalid</strong></mat-error>
-                } @else if (expirationDate.hasError('invalidYear')) {
-                  <mat-error>Year is <strong>invalid</strong></mat-error>
-                } @else if (expirationDate.hasError('expired')) {
-                  <mat-error>Card has <strong>expired</strong></mat-error>
-                }
+                <app-validation-errors matError [control]="expirationDate.control">
+                  <ng-template appValidationError="required">
+                    Expiration date is <strong>required</strong>
+                  </ng-template>
+                  <ng-template appValidationError="incomplete">
+                    Expiration date is <strong>incomplete</strong>
+                  </ng-template>
+                  <ng-template appValidationError="invalidMonth">
+                    Month is <strong>invalid</strong>
+                  </ng-template>
+                  <ng-template appValidationError="invalidYear">
+                    Year is <strong>invalid</strong>
+                  </ng-template>
+                  <ng-template appValidationError="expired">
+                    Card has <strong>expired</strong>
+                  </ng-template>
+                </app-validation-errors>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
@@ -126,16 +141,15 @@ const ICONS = [
                   #securityCode="ngModel"
                   #securityCodeInputElement
                 />
-                @if (securityCode.hasError('required')) {
-                  <mat-error>Security code is <strong>required</strong></mat-error>
-                } @else if (securityCode.hasError('incomplete')) {
-                  <mat-error
-                    >Security code must be
-                    <strong
-                      >{{ securityCode.getError('incomplete').requiredLength }} digits</strong
-                    ></mat-error
-                  >
-                }
+                <app-validation-errors matError [control]="securityCode.control">
+                  <ng-template appValidationError="required">
+                    Security code is <strong>required</strong>
+                  </ng-template>
+                  <ng-template appValidationError="incomplete" let-error="error">
+                    Security code must be
+                    <strong>{{ error.requiredLength }} digits</strong>
+                  </ng-template>
+                </app-validation-errors>
               </mat-form-field>
             </div>
 
@@ -199,7 +213,9 @@ const ICONS = [
     CardNumberFormatDirective,
     ExpirationDateValidatorDirective,
     SecurityCodeValidatorDirective,
-    AutoTabDirective
+    AutoTabDirective,
+    ValidationErrors,
+    ValidationErrorDirective
   ]
 })
 export class App {
