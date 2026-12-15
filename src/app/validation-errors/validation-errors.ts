@@ -11,7 +11,8 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { EMPTY, filter, map, merge, startWith, switchMap } from 'rxjs';
 
-import { ValidationErrorDirective } from './validation-error-directive/validation-error-directive';
+import { ValidationErrorDirective } from './validation-error-directive';
+import { ValidationDefaultErrorsService } from './validation-default-errors-service';
 
 type ViewModel = {
   control: AbstractControl;
@@ -26,7 +27,7 @@ type ViewModel = {
         <ng-container
           *ngTemplateOutlet="
             vm.error.templateRef;
-            context: { error: vm.control.errors![vm.error.errorCode()] }
+            context: { $implicit: label(), error: vm.control.errors![vm.error.errorCode()] }
           "
         />
       }
@@ -36,8 +37,11 @@ type ViewModel = {
 })
 export class ValidationErrors {
   private readonly controlContainer = inject(ControlContainer, { optional: true });
+  private readonly defaultValidationErrors = inject(ValidationDefaultErrorsService);
 
   public readonly control = input.required<AbstractControl>();
+  public readonly label = input<string | null>(null);
+
   public readonly errorDirectives = contentChildren(ValidationErrorDirective);
 
   private readonly validationState = toSignal(
@@ -75,6 +79,12 @@ export class ValidationErrors {
 
   private getErrorToDisplay(control: AbstractControl): ValidationErrorDirective | null {
     for (const errorDirective of this.errorDirectives()) {
+      if (control.hasError(errorDirective.errorCode())) {
+        return errorDirective;
+      }
+    }
+
+    for (const errorDirective of this.defaultValidationErrors.directives()) {
       if (control.hasError(errorDirective.errorCode())) {
         return errorDirective;
       }

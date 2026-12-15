@@ -5,7 +5,8 @@ import { Directive, inject, input, TemplateRef } from '@angular/core';
 })
 export class ValidationErrorDirective {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public readonly templateRef = inject<TemplateRef<{ error: any }>>(TemplateRef);
+  public readonly templateRef =
+    inject<TemplateRef<{ $implicit: string | null; error: any }>>(TemplateRef);
 
   public readonly errorCode = input.required<string>({ alias: 'appValidationError' });
 }
